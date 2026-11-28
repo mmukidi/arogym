@@ -64,6 +64,9 @@
   function embedSrc(url) {
     if (/tally\.so\/embed\//i.test(url)) return url;
     var share = String(url).match(/tally\.so\/r\/([A-Za-z0-9]+)/i);
+    // The published form theme is light (dark text). transparentBackground=1
+    // puts that text on the #18181c card at about 1.4:1, which fails contrast.
+    // Keep an opaque embed until the form theme is Dark in Tally Customize.
     if (share) return "https://tally.so/embed/" + share[1] + "?alignLeft=1&hideTitle=1&dynamicHeight=1";
     if (/\/embed\//i.test(url) || /[?&]embedded=true/i.test(url)) return url;
     return "";
@@ -84,6 +87,9 @@
       frame.className = "bridge__embed";
       frame.src = embed;
       frame.title = "Founding list signup";
+      var inset = document.createElement("div");
+      inset.className = "bridge__inset";
+      inset.appendChild(frame);
       if (/tally\.so\/embed\//i.test(embed) && !document.querySelector("script[data-tally-embed]")) {
         var widget = document.createElement("script");
         widget.src = "https://tally.so/widgets/embed.js";
@@ -94,9 +100,9 @@
       var fields = form.querySelector("[data-founding-fields]");
       if (fields) {
         fields.hidden = true;
-        form.insertBefore(frame, fields);
+        form.insertBefore(inset, fields);
       } else {
-        form.appendChild(frame);
+        form.appendChild(inset);
       }
     } else if (posting) {
       form.method = "post";
