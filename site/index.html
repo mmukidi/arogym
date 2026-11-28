@@ -72,6 +72,45 @@
       </div>
     </section>
 
+    <section class="bridge" id="founding" data-bridge aria-labelledby="founding-title">
+      <div class="wrap bridge__grid">
+        <div class="bridge__copy">
+          <p class="section__kicker">Before January</p>
+          <h2 class="bridge__title" id="founding-title">Don't wait for Jan 1</h2>
+          <p class="bridge__lead">Enrollment opens <span data-config="enrollStartLabel">December 14, 2026</span>. Join the free list and we’ll email you that day. The founding rate is $<span data-config="earlyBirdPrice">49</span> through <span data-config="earlyBirdUntilLabel">December 24, 2026</span>, then $<span data-config="standardPrice">79</span>.</p>
+          <p class="bridge__when" data-countdown-static>Starts Mon, Jan 4 at 8 PM ET</p>
+          <div class="bridge__count" data-countdown hidden aria-hidden="true">
+            <p class="bridge__count-label">Time until Mon, Jan 4, 8 PM ET</p>
+            <div class="bridge__units">
+              <span class="bridge__unit"><strong data-cd="d">–</strong><span>days</span></span>
+              <span class="bridge__unit"><strong data-cd="h">–</strong><span>hours</span></span>
+              <span class="bridge__unit"><strong data-cd="m">–</strong><span>minutes</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="bridge__card">
+          <h3 class="bridge__card-title">Free founding list</h3>
+          <form id="founding-form" class="bridge__form" method="get" action="https://calendly.com/mmukidi/arogym-consultation">
+            <div class="bridge__fields" data-founding-fields>
+              <div class="bridge__field">
+                <label for="founding-name">Name <span class="bridge__optional">(optional)</span></label>
+                <input id="founding-name" name="name" type="text" autocomplete="name" maxlength="120" enterkeyhint="next">
+              </div>
+              <div class="bridge__field">
+                <label for="founding-email">Email</label>
+                <input id="founding-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required spellcheck="false" aria-describedby="founding-email-error">
+                <p id="founding-email-error" class="bridge__error" role="alert"></p>
+              </div>
+              <button class="btn btn--ghost" type="submit">Get early notice</button>
+            </div>
+            <p class="bridge__fine">We’ll only use your email to contact you about AROGYM. <a href="privacy.html">Privacy</a></p>
+            <p id="founding-status" class="bridge__status" role="status"></p>
+          </form>
+          <p class="bridge__talk">Rather talk first? <a href="https://calendly.com/mmukidi/arogym-consultation" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Book a free 30-min consultation</a></p>
+        </div>
+      </div>
+    </section>
+
     <nav class="tabs" aria-label="Sections">
       <div class="tabs__list" role="tablist">
         <a class="tabs__tab is-active" id="tab-is-this-you" href="#is-this-you" role="tab" aria-controls="panel-is-this-you" aria-selected="true">Is this you</a>
@@ -510,6 +549,7 @@
         <a href="#consult" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Free 30-min consultation</a>
         <a href="#pricing">Price</a>
         <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
       <div>
         <a href="#trainers">Our trainer</a>
@@ -532,6 +572,7 @@
   </div>
 
   <script src="config.js" defer></script>
+  <script src="founding.js" defer></script>
   <script src="consult.js" defer></script>
   <script src="tabs.js" defer></script>
 </body>

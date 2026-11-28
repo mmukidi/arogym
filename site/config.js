@@ -25,6 +25,8 @@ window.AROGYM_CONFIG = {
   // Challenge
   challengeStartISO: "2027-01-04",
   challengeStartLabel: "Monday, January 4, 2027",
+  // Monday, January 4, 2027, 8:00 PM America/New_York (EST, UTC-5).
+  challengeStartAt: "2027-01-05T01:00:00Z",
   classDaysLabel: "weekdays",
   classTimeLabel: "8 PM ET",
   classLengthLabel: "about 30 minutes",
@@ -47,6 +49,20 @@ window.AROGYM_CONFIG = {
      new tab and the consult section embeds it. When empty, those links stay
      on #consult and the built-in picker is used. */
   calendlyUrl: "https://calendly.com/mmukidi/arogym-consultation",
+  /* Founding list. Leave empty: the form opens calendlyUrl with Calendly's
+     documented ?name= and ?email= prefill.
+     Set an https URL to switch with no code change:
+     - POST endpoint (Formspree, Basin, Getform, …): the form POSTs name + email.
+     - Tally embed (https://tally.so/embed/…) or share link (https://tally.so/r/…):
+       that form is shown in place of these fields.
+     A Tally, Formspree, or Google account is Manu's to create. */
+  foundingFormAction: "",
+  /* Cloudflare Web Analytics site token. Leave empty.
+     Turn on Web Analytics from the arogym Pages project (Metrics). That
+     auto-injects the beacon. Do not also paste a token here — the page
+     would be counted twice. Use this key only if that Pages switch is off
+     and the token came from Analytics & Logs → Web Analytics. */
+  cfAnalyticsToken: "",
   /* TODO: optional endpoint. When set, the picker POSTs JSON
      {name,email,whatsapp,goal,slotISO,slotET,localTZ,source}. */
   consultSubmit: "",
@@ -203,6 +219,20 @@ window.AROGYM_CONFIG = {
     });
   } catch (e) {
     // Leave HTML defaults in place
+  }
+
+  // Cloudflare Web Analytics. No beacon unless cfAnalyticsToken is set.
+  try {
+    var cfToken = String(C.cfAnalyticsToken || "").trim();
+    if (cfToken && !document.querySelector("script[data-cf-beacon]")) {
+      var cfBeacon = document.createElement("script");
+      cfBeacon.defer = true;
+      cfBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      cfBeacon.setAttribute("data-cf-beacon", JSON.stringify({ token: cfToken }));
+      document.head.appendChild(cfBeacon);
+    }
+  } catch (e) {
+    // Analytics must never block the page
   }
 
   // Scroll reveal — subtle, skipped when the user prefers reduced motion
