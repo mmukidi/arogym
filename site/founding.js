@@ -64,7 +64,7 @@
   function embedSrc(url) {
     if (/tally\.so\/embed\//i.test(url)) return url;
     var share = String(url).match(/tally\.so\/r\/([A-Za-z0-9]+)/i);
-    if (share) return "https://tally.so/embed/" + share[1] + "?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
+    if (share) return "https://tally.so/embed/" + share[1] + "?alignLeft=1&hideTitle=1&dynamicHeight=1";
     if (/\/embed\//i.test(url) || /[?&]embedded=true/i.test(url)) return url;
     return "";
   }
@@ -84,7 +84,13 @@
       frame.className = "bridge__embed";
       frame.src = embed;
       frame.title = "Founding list signup";
-      frame.loading = "lazy";
+      if (/tally\.so\/embed\//i.test(embed) && !document.querySelector("script[data-tally-embed]")) {
+        var widget = document.createElement("script");
+        widget.src = "https://tally.so/widgets/embed.js";
+        widget.async = true;
+        widget.setAttribute("data-tally-embed", "true");
+        document.body.appendChild(widget);
+      }
       var fields = form.querySelector("[data-founding-fields]");
       if (fields) {
         fields.hidden = true;

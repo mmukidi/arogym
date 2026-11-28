@@ -29,7 +29,7 @@ window.AROGYM_CONFIG = {
   challengeStartAt: "2027-01-05T01:00:00Z",
   classDaysLabel: "weekdays",
   classTimeLabel: "8 PM ET",
-  classLengthLabel: "about 30 minutes",
+  classLengthLabel: "30 minutes",
 
   // Policies
   classCount: "22", // Jan 4 – Feb 2, 2027 weekdays
@@ -49,14 +49,10 @@ window.AROGYM_CONFIG = {
      new tab and the consult section embeds it. When empty, those links stay
      on #consult and the built-in picker is used. */
   calendlyUrl: "https://calendly.com/mmukidi/arogym-consultation",
-  /* Founding list. Leave empty: the form opens calendlyUrl with Calendly's
-     documented ?name= and ?email= prefill.
-     Set an https URL to switch with no code change:
-     - POST endpoint (Formspree, Basin, Getform, …): the form POSTs name + email.
-     - Tally embed (https://tally.so/embed/…) or share link (https://tally.so/r/…):
-       that form is shown in place of these fields.
-     A Tally, Formspree, or Google account is Manu's to create. */
-  foundingFormAction: "",
+  /* Founding list. A tally.so/r/ or /embed/ URL is shown in the card.
+     Empty would open calendlyUrl with ?name= and ?email=.
+     Any other https URL is a POST of name + email (Formspree, Basin, Getform). */
+  foundingFormAction: "https://tally.so/r/BE706Y",
   /* Cloudflare Web Analytics site token. Leave empty.
      Turn on Web Analytics from the arogym Pages project (Metrics). That
      auto-injects the beacon. Do not also paste a token here — the page
