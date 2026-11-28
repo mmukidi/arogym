@@ -10,17 +10,13 @@ window.AROGYM_CONFIG = {
   // Public origin, no trailing slash.
   siteUrl: "https://arogym.pages.dev",
 
-  // Pricing
-  earlyBirdPrice: "49",
-  standardPrice: "79",
-  earlyBirdUntilISO: "2026-12-24", // last day of early bird, America/New_York
-  earlyBirdUntilLabel: "December 24, 2026",
-
-  // Enrollment window (ET)
-  enrollStartISO: "2026-12-14",
-  enrollEndISO: "2027-01-02",
-  enrollStartLabel: "December 14, 2026",
-  enrollEndLabel: "January 2, 2027",
+  // Pricing. One adult $79. Two adults in one household $99. Links stay "#".
+  priceSingle: "79",
+  pricePair: "99",
+  /* TODO: Stripe Payment Link — one adult $79 */
+  stripeSingle: "#",
+  /* TODO: Stripe Payment Link — pair $99 */
+  stripePair: "#",
 
   // Challenge
   challengeStartISO: "2027-01-04",
@@ -32,15 +28,11 @@ window.AROGYM_CONFIG = {
   classLengthLabel: "30 minutes",
 
   // Policies
-  classCount: "22", // Jan 4 – Feb 2, 2027 weekdays
+  classCount: "22", // Jan 4 – Feb 2, 2027 weekdays. Pilot is 22 classes.
   recordings: true,
   recordingsLabel: "Yes. Classes are recorded, so you can catch up if you miss a live evening.",
 
   // Links — all '#' until live (also marked data-todo in the HTML)
-  /* TODO: Stripe Payment Link — Early Bird $49 */
-  stripeEarlyBird: "#",
-  /* TODO: Stripe Payment Link — Standard $79 */
-  stripeStandard: "#",
   /* TODO: Tally PAR-Q / health form */
   tallyHealth: "#",
   /* TODO: Tally waiver */
@@ -119,8 +111,9 @@ window.AROGYM_CONFIG = {
     testimonials: true,       // ON Nov 25: Manu-supplied Google reviews + before/after photos
     coachCredentials: false,  // the trainer's verified certifications + people coached
     contact: false,           // WhatsApp number + email in the footer
-    couplesPrice: false,      // couples price — until Manu decides
-    foundingWall: false       // founding families wall — real names, with permission
+    couplesPrice: false,      // old hero chip — the $99 pair card is on the price tab
+    foundingWall: false,      // founding families wall — real names, with permission
+    foundingList: false       // Tally card. Off until Manu updates that form's intro.
   },
   couplesPrice: "",           // e.g. "89" — TODO Manu
   couplesPriceLabel: "",      // e.g. hero strip / card line — TODO Manu
@@ -180,42 +173,6 @@ window.AROGYM_CONFIG = {
     Array.prototype.filter.call(p.querySelectorAll(":scope > section.section"), (s) => !s.hidden)
       .forEach((s, i) => s.classList.toggle("section--alt", i % 2 === 1));
   });
-
-  // Enrollment / early-bird status in America/New_York (degrades: HTML already has dates)
-  try {
-    const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/New_York",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    });
-    const parts = fmt.formatToParts(new Date());
-    const pick = (t) => parts.find((p) => p.type === t).value;
-    const today = pick("year") + "-" + pick("month") + "-" + pick("day");
-
-    const enrollEls = document.querySelectorAll("[data-enroll-status]");
-    let enrollText = "Enrollment is open " + C.enrollStartLabel + " – " + C.enrollEndLabel + ".";
-    if (today < C.enrollStartISO) {
-      enrollText = "Enrollment opens " + C.enrollStartLabel + ".";
-    } else if (today > C.enrollEndISO) {
-      enrollText = "Enrollment for this cohort closed on " + C.enrollEndLabel + ".";
-    } else {
-      enrollText = "Enrollment is open through " + C.enrollEndLabel + ".";
-    }
-    enrollEls.forEach((el) => { el.textContent = enrollText; });
-
-    const earlyOpen = today <= C.earlyBirdUntilISO;
-    document.querySelectorAll("[data-early-bird-card]").forEach((card) => {
-      card.classList.toggle("is-closed", !earlyOpen);
-    });
-    document.querySelectorAll("[data-early-bird-state]").forEach((el) => {
-      el.textContent = earlyOpen
-        ? "Founding price, through " + C.earlyBirdUntilLabel
-        : "Founding price ended " + C.earlyBirdUntilLabel;
-    });
-  } catch (e) {
-    // Leave HTML defaults in place
-  }
 
   // Cloudflare Web Analytics. No beacon unless cfAnalyticsToken is set.
   try {

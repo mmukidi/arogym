@@ -81,6 +81,8 @@
     var calendly = String(config.calendlyUrl || form.getAttribute("action") || "").trim();
     var embed = /^https?:\/\//i.test(action) ? embedSrc(action) : "";
     var posting = /^https?:\/\//i.test(action) && !embed;
+    var slot = form.closest("[data-slot='foundingList']");
+    if (slot && slot.hidden) return;
 
     if (embed) {
       var frame = document.createElement("iframe");
