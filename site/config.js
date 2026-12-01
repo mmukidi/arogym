@@ -10,12 +10,12 @@ window.AROGYM_CONFIG = {
   // Public origin, no trailing slash.
   siteUrl: "https://arogym.pages.dev",
 
-  // Pricing. One adult $79. Two adults in one household $99. Links stay "#".
+  // Pricing. Solo $79/month. Pair $99 for the first 30 days, then $79/month each. Links stay "#".
   priceSingle: "79",
   pricePair: "99",
-  /* TODO: Stripe Payment Link — one adult $79 */
+  /* TODO: Stripe Payment Link — solo $79/month */
   stripeSingle: "#",
-  /* TODO: Stripe Payment Link — pair $99 */
+  /* TODO: Stripe Payment Link — pair $99 first 30 days */
   stripePair: "#",
 
   // Challenge
@@ -23,12 +23,12 @@ window.AROGYM_CONFIG = {
   challengeStartLabel: "Monday, January 4, 2027",
   // Monday, January 4, 2027, 8:00 PM America/New_York (EST, UTC-5).
   challengeStartAt: "2027-01-05T01:00:00Z",
-  classDaysLabel: "weekdays",
+  classDaysLabel: "Monday–Friday",
   classTimeLabel: "8 PM ET",
   classLengthLabel: "30 minutes",
 
   // Policies
-  classCount: "22", // Jan 4 – Feb 2, 2027 weekdays. Pilot is 22 classes.
+  classCount: "22", // about 22 live classes in each 30 days
   recordings: true,
   recordingsLabel: "Yes. Classes are recorded, so you can catch up if you miss a live evening.",
 

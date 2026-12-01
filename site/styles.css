@@ -757,6 +757,11 @@ th {
   color: var(--text-muted);
   vertical-align: 0.35rem;
 }
+.price-card__billing {
+  margin-top: -0.35rem;
+  font-weight: 700;
+  color: var(--text);
+}
 .price-extra {
   margin: var(--space-4) 0 0;
   max-width: 46rem;

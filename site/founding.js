@@ -7,7 +7,7 @@
   "use strict";
 
   var FALLBACK_START = "2027-01-05T01:00:00Z";
-  var STARTED_TEXT = "The challenge has started. Live classes run weeknights at 8 PM ET.";
+  var STARTED_TEXT = "The first Monday intake has started. New groups start every Monday. Live classes run weeknights at 8 PM ET.";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   var C = window.AROGYM_CONFIG || {};
