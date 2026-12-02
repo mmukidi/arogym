@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.replace("no-js","js");</script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4490326027899917');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4490326027899917&ev=PageView&noscript=1" alt="" /></noscript>
+  <!-- End Meta Pixel Code -->
   <title>AROGYM — Lose the desk belly. Keep your rice. Live Telugu coaching in the US</title>
   <meta name="description" content="Enrollment is open now. Join our 60-day live Telugu fitness program — new groups start every Monday (first start: Monday, January 4, 2027). Live 30-minute classes weeknights at 8:00 PM ET, plus recordings.">
   <meta name="theme-color" content="#0a0a0b">
@@ -27,6 +42,8 @@
   <link rel="preload" href="img/brand-hero.avif" as="image" type="image/avif">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -186,7 +203,7 @@
             <p class="section__lead">Five taps. At the end, send it to your trainer and he’ll reply with your personal first-week plan.</p>
           </div>
           <div id="fitcheck-app" class="fitcheck__app">
-            <p class="consult__fallback">The quiz needs JavaScript. Jump to the <a href="#consult" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">free 30-min consultation</a> instead.</p>
+            <p class="consult__fallback">The quiz needs JavaScript. Jump to the <a href="https://calendly.com/mmukidi/arogym-consultation" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">free 30-min consultation</a> instead.</p>
           </div>
         </div>
       </div>
@@ -433,7 +450,7 @@
           </div>
           <div id="consult-prefill-banner" class="consult__prefill-banner" hidden></div>
           <div id="consult-booking" class="consult__booking">
-            <p class="consult__fallback">The time picker needs JavaScript. <a href="#consult" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Book a free 30-min consultation</a>, or <a href="#trainers">message our trainer</a> with your US time zone and a few times that work.</p>
+            <p class="consult__fallback">The time picker needs JavaScript. <a href="https://calendly.com/mmukidi/arogym-consultation" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Book a free 30-min consultation</a>, or <a href="#trainers">message our trainer</a> with your US time zone and a few times that work.</p>
           </div>
         </div>
       </div>
@@ -467,7 +484,7 @@
         <p class="price-extra">If the classes aren’t right for you, email <a href="mailto:mmukidi@gmail.com">mmukidi@gmail.com</a> before your 4th live class or within 7 calendar days of your start date, whichever comes first. We’ll refund the unused share of your first 30 days — you only pay for the live classes you attended, out of 22. We send the refund to your original payment method within 3 business days; it typically appears on your statement in 5–10 business days.</p>
         <div class="value-anchor reveal">
           <p class="value-anchor__tag">Not sure yet?</p>
-          <h3><a href="#consult" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Book a free 30-min consultation</a></h3>
+          <h3><a href="https://calendly.com/mmukidi/arogym-consultation" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Book a free 30-min consultation</a></h3>
         </div>
         <!-- Hidden slot: founding families wall (real names with permission only). -->
         <div class="slot-body reveal" data-slot="foundingWall" hidden><!-- TODO: founding families --></div>
@@ -569,7 +586,7 @@
         <p class="footer__blurb">Live coaching in Telugu and English for US Telugu families.</p>
       </div>
       <nav aria-label="Footer">
-        <a href="#consult" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Free 30-min consultation</a>
+        <a href="https://calendly.com/mmukidi/arogym-consultation" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">Free 30-min consultation</a>
         <a href="#pricing">Price</a>
         <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy</a>
@@ -598,5 +615,6 @@
   <script src="founding.js" defer></script>
   <script src="consult.js" defer></script>
   <script src="tabs.js" defer></script>
+  <script src="calendly-popup.js" defer></script>
 </body>
 </html>

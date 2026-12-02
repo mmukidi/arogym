@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.replace("no-js","js");</script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4490326027899917');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4490326027899917&ev=PageView&noscript=1" alt="" /></noscript>
+  <!-- End Meta Pixel Code -->
   <title>Thank you — AROGYM</title>
   <meta name="description" content="Next steps after enrolling in the AROGYM 60-day program — health form, waiver, Zoom, and calendar. AROGYM is a live coaching platform for US Telugu families.">
   <meta name="robots" content="noindex">
@@ -13,6 +28,8 @@
   <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +76,7 @@
       <li class="reveal">
         <h2>4. Put the dates on your calendar</h2>
         <ul class="get-list" style="margin-top:0.75rem">
-          <li>Free 30-min consultation: <a href="index.html#consult" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">book a time with your trainer</a>.</li>
+          <li>Free 30-min consultation: <a href="https://calendly.com/mmukidi/arogym-consultation" data-config="calendlyUrl" data-config-mode="href" data-config-blank="true">book a time with your trainer</a>.</li>
           <li>First intake: <span data-config="challengeStartLabel">Monday, January 4, 2027</span>. New groups start every Monday.</li>
           <li>Live classes: <span data-config="classDaysLabel">Monday–Friday</span> at <span data-config="classTimeLabel">8 PM ET</span>. Each live class is 30 minutes, on Zoom, plus recordings. Sessions are modular weeknight classes, so a new Monday start fits in smoothly.</li>
           <li>Missed a live class? Recordings will be available so you can catch up.</li>
@@ -84,5 +101,6 @@
   </div>
 
   <script src="config.js" defer></script>
+  <script src="calendly-popup.js" defer></script>
 </body>
 </html>

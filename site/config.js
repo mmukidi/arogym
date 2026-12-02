@@ -37,9 +37,9 @@ window.AROGYM_CONFIG = {
   tallyHealth: "#",
   /* TODO: Tally waiver */
   tallyWaiver: "#",
-  /* Free 30-min consultation. When set, consultation links open this URL in a
-     new tab and the consult section embeds it. When empty, those links stay
-     on #consult and the built-in picker is used. */
+  /* Free 30-min consultation. When set, consultation links open this URL in
+     Calendly's popup widget (or follow the href if that script is unavailable).
+     When empty, those links stay on #consult and the built-in picker is used. */
   calendlyUrl: "https://calendly.com/mmukidi/arogym-consultation",
   /* Founding list. A tally.so/r/ or /embed/ URL is shown in the card.
      Empty would open calendlyUrl with ?name= and ?email=.
