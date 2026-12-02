@@ -10,35 +10,29 @@ window.AROGYM_CONFIG = {
   // Public origin, no trailing slash.
   siteUrl: "https://arogym.pages.dev",
 
-  // Pricing
-  earlyBirdPrice: "49",
-  standardPrice: "79",
-  earlyBirdUntilISO: "2026-12-24", // last day of early bird, America/New_York
-  earlyBirdUntilLabel: "December 24, 2026",
-
-  // Enrollment window (ET)
-  enrollStartISO: "2026-12-14",
-  enrollEndISO: "2027-01-02",
-  enrollStartLabel: "December 14, 2026",
-  enrollEndLabel: "January 2, 2027",
+  // Pricing. Solo $79/month. Pair $99 for the first 30 days, then $79/month each. Links stay "#".
+  priceSingle: "79",
+  pricePair: "99",
+  /* TODO: Stripe Payment Link — solo $79/month */
+  stripeSingle: "#",
+  /* TODO: Stripe Payment Link — pair $99 first 30 days */
+  stripePair: "#",
 
   // Challenge
   challengeStartISO: "2027-01-04",
   challengeStartLabel: "Monday, January 4, 2027",
-  classDaysLabel: "weekdays",
+  // Monday, January 4, 2027, 8:00 PM America/New_York (EST, UTC-5).
+  challengeStartAt: "2027-01-05T01:00:00Z",
+  classDaysLabel: "Monday–Friday",
   classTimeLabel: "8 PM ET",
-  classLengthLabel: "about 30 minutes",
+  classLengthLabel: "30 minutes",
 
   // Policies
-  classCount: "22", // Jan 4 – Feb 2, 2027 weekdays
+  classCount: "22", // about 22 live classes in each 30 days
   recordings: true,
   recordingsLabel: "Yes. Classes are recorded, so you can catch up if you miss a live evening.",
 
   // Links — all '#' until live (also marked data-todo in the HTML)
-  /* TODO: Stripe Payment Link — Early Bird $49 */
-  stripeEarlyBird: "#",
-  /* TODO: Stripe Payment Link — Standard $79 */
-  stripeStandard: "#",
   /* TODO: Tally PAR-Q / health form */
   tallyHealth: "#",
   /* TODO: Tally waiver */
@@ -47,6 +41,16 @@ window.AROGYM_CONFIG = {
      new tab and the consult section embeds it. When empty, those links stay
      on #consult and the built-in picker is used. */
   calendlyUrl: "https://calendly.com/mmukidi/arogym-consultation",
+  /* Founding list. A tally.so/r/ or /embed/ URL is shown in the card.
+     Empty would open calendlyUrl with ?name= and ?email=.
+     Any other https URL is a POST of name + email (Formspree, Basin, Getform). */
+  foundingFormAction: "https://tally.so/r/BE706Y",
+  /* Cloudflare Web Analytics site token. Leave empty.
+     Turn on Web Analytics from the arogym Pages project (Metrics). That
+     auto-injects the beacon. Do not also paste a token here — the page
+     would be counted twice. Use this key only if that Pages switch is off
+     and the token came from Analytics & Logs → Web Analytics. */
+  cfAnalyticsToken: "",
   /* TODO: optional endpoint. When set, the picker POSTs JSON
      {name,email,whatsapp,goal,slotISO,slotET,localTZ,source}. */
   consultSubmit: "",
@@ -107,8 +111,9 @@ window.AROGYM_CONFIG = {
     testimonials: true,       // ON Nov 25: Manu-supplied Google reviews + before/after photos
     coachCredentials: false,  // the trainer's verified certifications + people coached
     contact: false,           // WhatsApp number + email in the footer
-    couplesPrice: false,      // couples price — until Manu decides
-    foundingWall: false       // founding families wall — real names, with permission
+    couplesPrice: false,      // old hero chip — the $99 pair card is on the price tab
+    foundingWall: false,      // founding families wall — real names, with permission
+    foundingList: false       // Tally card. Off until Manu updates that form's intro.
   },
   couplesPrice: "",           // e.g. "89" — TODO Manu
   couplesPriceLabel: "",      // e.g. hero strip / card line — TODO Manu
@@ -169,40 +174,18 @@ window.AROGYM_CONFIG = {
       .forEach((s, i) => s.classList.toggle("section--alt", i % 2 === 1));
   });
 
-  // Enrollment / early-bird status in America/New_York (degrades: HTML already has dates)
+  // Cloudflare Web Analytics. No beacon unless cfAnalyticsToken is set.
   try {
-    const fmt = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/New_York",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    });
-    const parts = fmt.formatToParts(new Date());
-    const pick = (t) => parts.find((p) => p.type === t).value;
-    const today = pick("year") + "-" + pick("month") + "-" + pick("day");
-
-    const enrollEls = document.querySelectorAll("[data-enroll-status]");
-    let enrollText = "Enrollment is open " + C.enrollStartLabel + " – " + C.enrollEndLabel + ".";
-    if (today < C.enrollStartISO) {
-      enrollText = "Enrollment opens " + C.enrollStartLabel + ".";
-    } else if (today > C.enrollEndISO) {
-      enrollText = "Enrollment for this cohort closed on " + C.enrollEndLabel + ".";
-    } else {
-      enrollText = "Enrollment is open through " + C.enrollEndLabel + ".";
+    var cfToken = String(C.cfAnalyticsToken || "").trim();
+    if (cfToken && !document.querySelector("script[data-cf-beacon]")) {
+      var cfBeacon = document.createElement("script");
+      cfBeacon.defer = true;
+      cfBeacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      cfBeacon.setAttribute("data-cf-beacon", JSON.stringify({ token: cfToken }));
+      document.head.appendChild(cfBeacon);
     }
-    enrollEls.forEach((el) => { el.textContent = enrollText; });
-
-    const earlyOpen = today <= C.earlyBirdUntilISO;
-    document.querySelectorAll("[data-early-bird-card]").forEach((card) => {
-      card.classList.toggle("is-closed", !earlyOpen);
-    });
-    document.querySelectorAll("[data-early-bird-state]").forEach((el) => {
-      el.textContent = earlyOpen
-        ? "Founding price, through " + C.earlyBirdUntilLabel
-        : "Founding price ended " + C.earlyBirdUntilLabel;
-    });
   } catch (e) {
-    // Leave HTML defaults in place
+    // Analytics must never block the page
   }
 
   // Scroll reveal — subtle, skipped when the user prefers reduced motion

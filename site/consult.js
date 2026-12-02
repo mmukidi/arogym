@@ -632,7 +632,7 @@
         ["", "Choose one"],
         ["goals-review", "A goals review — where I am, and what I want from the 30 days"],
         ["form-mobility", "A form / mobility check"],
-        ["plan-fit", "See if the 30-day challenge is a fit"],
+        ["plan-fit", "See if the 60-day program is a fit"],
         ["just-hi", "Just saying hi"],
         ["other", "Something else"]
       ].forEach(function (opt) {
