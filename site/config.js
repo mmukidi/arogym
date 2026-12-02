@@ -58,8 +58,8 @@ window.AROGYM_CONFIG = {
   zoomInfo: "#",
   /* TODO: WhatsApp community invite */
   whatsapp: "#",
-  /* TODO: contact email — used for the mailto fallback when consultSubmit is empty */
-  contactEmail: "",
+  /* Mailto fallback when consultSubmit is empty. Does not reveal slots.contact. */
+  contactEmail: "mmukidi@gmail.com",
   contactEmailLabel: "",
 
   consultDurationMin: 30,
