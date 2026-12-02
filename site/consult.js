@@ -282,27 +282,23 @@
     vegan: "Vegan"
   };
 
-  function mountCalendly(root, url) {
-    root.innerHTML = "";
-    var wrap = el("div", {
-      class: "calendly-inline-widget consult__calendly",
-      "data-url": url,
-      style: "min-width:280px;height:720px;"
-    });
-    root.appendChild(wrap);
-    var s = document.createElement("script");
-    s.src = "https://assets.calendly.com/assets/external/widget.js";
-    s.async = true;
-    document.head.appendChild(s);
-  }
-
   function boot() {
     var root = document.getElementById("consult-booking");
     if (!root) return;
     var C = global.AROGYM_CONFIG || {};
     var calendly = String(C.calendlyUrl || "").trim();
     if (calendly && calendly !== "#") {
-      mountCalendly(root, calendly);
+      // The consultation link opens Calendly's popup (calendly-popup.js).
+      // Keep that link. Do not mount an inline iframe in the page layout.
+      var fallback = root.querySelector(".consult__fallback");
+      if (!fallback) return;
+      var link = fallback.querySelector("a");
+      fallback.className = "hero__tertiary";
+      if (!link) return;
+      while (fallback.firstChild && fallback.firstChild !== link) {
+        fallback.removeChild(fallback.firstChild);
+      }
+      while (link.nextSibling) fallback.removeChild(link.nextSibling);
       return;
     }
     var slotCfg = C.consultSlots || {};
@@ -1143,6 +1139,10 @@
     function openConsult() {
       var url = String((global.AROGYM_CONFIG && global.AROGYM_CONFIG.calendlyUrl) || "").trim();
       if (url && url !== "#" && /^https?:/i.test(url)) {
+        if (global.Calendly && typeof global.Calendly.initPopupWidget === "function") {
+          global.Calendly.initPopupWidget({ url: url });
+          return;
+        }
         window.open(url, "_blank", "noopener,noreferrer");
         return;
       }
