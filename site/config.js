@@ -59,7 +59,7 @@ window.AROGYM_CONFIG = {
   /* TODO: WhatsApp community invite */
   whatsapp: "#",
   /* Mailto fallback when consultSubmit is empty. Does not reveal slots.contact. */
-  contactEmail: "mmukidi@gmail.com",
+  contactEmail: "arogym.us@gmail.com",
   contactEmailLabel: "",
 
   consultDurationMin: 30,
