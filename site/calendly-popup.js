@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var CONSULT_URL = "https://calendly.com/mmukidi/arogym-consultation";
+  var CONSULT_URL = "https://calendly.com/arogym/arogym-consultation";
   var seenBookings = Object.create(null);
 
   function isConsultLink(link) {
@@ -17,7 +17,7 @@
       var path = url.pathname.replace(/\/+$/, "");
       return url.protocol === "https:" &&
         url.hostname === "calendly.com" &&
-        path === "/mmukidi/arogym-consultation";
+        path === "/arogym/arogym-consultation";
     } catch (err) {
       return href.indexOf(CONSULT_URL) === 0;
     }
@@ -30,7 +30,7 @@
     if (!link || !isConsultLink(link)) return;
     if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
       e.preventDefault();
-      window.Calendly.initPopupWidget({ url: 'https://calendly.com/mmukidi/arogym-consultation' });
+      window.Calendly.initPopupWidget({ url: 'https://calendly.com/arogym/arogym-consultation' });
     }
   });
 
