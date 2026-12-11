@@ -40,7 +40,7 @@ window.AROGYM_CONFIG = {
   /* Free 30-min consultation. When set, consultation links open this URL in
      Calendly's popup widget (or follow the href if that script is unavailable).
      When empty, those links stay on #consult and the built-in picker is used. */
-  calendlyUrl: "https://calendly.com/mmukidi/arogym-consultation",
+  calendlyUrl: "https://calendly.com/arogym/arogym-consultation",
   /* Founding list. A tally.so/r/ or /embed/ URL is shown in the card.
      Empty would open calendlyUrl with ?name= and ?email=.
      Any other https URL is a POST of name + email (Formspree, Basin, Getform). */
@@ -59,7 +59,7 @@ window.AROGYM_CONFIG = {
   /* TODO: WhatsApp community invite */
   whatsapp: "#",
   /* Mailto fallback when consultSubmit is empty. Does not reveal slots.contact. */
-  contactEmail: "mmukidi@gmail.com",
+  contactEmail: "arogym.us@gmail.com",
   contactEmailLabel: "",
 
   consultDurationMin: 30,
