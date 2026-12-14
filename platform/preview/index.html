@@ -28,5 +28,6 @@
 <script>
 const rotation=document.querySelector('#rotation');const sculpture=document.querySelector('#sculpture');rotation.addEventListener('input',()=>sculpture.style.setProperty('--angle',`${rotation.value}deg`));const specialty=document.querySelector('#specialty'),setting=document.querySelector('#setting'),cards=[...document.querySelectorAll('#catalog article')];function filter(){let count=0;for(const card of cards){const match=(specialty.value==='all'||card.dataset.specialty.split(' ').includes(specialty.value))&&(setting.value==='all'||card.dataset.setting.split(' ').includes(setting.value));card.hidden=!match;if(match)count++}document.querySelector('#results').textContent=`${count} ${count===1?'founding coach':'founding coaches'}`;document.querySelector('#empty').hidden=count!==0}specialty.addEventListener('change',filter);setting.addEventListener('change',filter);
 </script>
+<script src="hero-cinema.js" defer></script>
 </body>
 </html>
