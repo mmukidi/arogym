@@ -1137,7 +1137,7 @@
     }
 
     function openConsult() {
-      var url = String((global.AROGYM_CONFIG && global.AROGYM_CONFIG.calendlyUrl) || "").trim();
+      var url = String((global.AROGYM_CONFIG && global.AROGYM_CONFIG.calendlyUrl) || "https://calendly.com/arogym/arogym-consultation").trim();
       if (url && url !== "#" && /^https?:/i.test(url)) {
         if (global.Calendly && typeof global.Calendly.initPopupWidget === "function") {
           global.Calendly.initPopupWidget({ url: url });
@@ -1166,7 +1166,7 @@
         type: "button",
         class: "btn btn--primary",
         id: "fitcheck-cta-primary",
-        text: "Book a free 30-min consultation"
+        text: "Book free 30-min consult"
       });
       consultBtn.addEventListener("click", openConsult);
       btnRow.appendChild(consultBtn);

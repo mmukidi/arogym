@@ -138,17 +138,20 @@ window.AROGYM_CONFIG = {
 
     const mode = el.getAttribute("data-config-mode") || "text";
     if (mode === "href") {
-      el.setAttribute("href", String(val));
-      // Keep '#' CTAs non-live and announced as upcoming
-      if (String(val) === "#") {
+      const live = /^https?:\/\//i.test(String(val).trim());
+      // Placeholder values such as "#" stay off the page. A real https URL
+      // fills the link and reveals it.
+      if (!live) {
+        el.removeAttribute("href");
+        el.setAttribute("hidden", "");
         el.setAttribute("aria-disabled", "true");
-        if (el.getAttribute("data-config-blank") === "true") {
-          el.removeAttribute("target");
-          el.removeAttribute("rel");
-        }
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
       } else {
+        el.setAttribute("href", String(val).trim());
+        el.removeAttribute("hidden");
         el.removeAttribute("aria-disabled");
-        if (el.getAttribute("data-config-blank") === "true" && /^https?:/i.test(String(val))) {
+        if (el.getAttribute("data-config-blank") === "true") {
           el.setAttribute("target", "_blank");
           var rel = el.getAttribute("rel") || "";
           if (!/\bnoopener\b/.test(rel)) rel = (rel + " noopener noreferrer").trim();
@@ -161,6 +164,13 @@ window.AROGYM_CONFIG = {
     } else {
       el.textContent = String(val);
     }
+  });
+
+  // Reveal a wrapper only when its config key is a real https URL.
+  document.querySelectorAll("[data-show-when]").forEach((el) => {
+    const val = get(el.getAttribute("data-show-when"));
+    if (/^https?:\/\//i.test(String(val || "").trim())) el.removeAttribute("hidden");
+    else el.setAttribute("hidden", "");
   });
 
   // Hidden slots: reveal only when the flag is on
