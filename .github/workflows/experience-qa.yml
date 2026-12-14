@@ -1,0 +1,22 @@
+name: AROGYM public experience QA
+on:
+  pull_request:
+    branches: [main]
+    paths: ['site/experience/**','site/img/**','site/images/**','site/fonts/**','platform/tests/production_experience_test.py','.github/workflows/experience-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python platform/tests/production_experience_test.py
+        env:
+          AROGYM_REQUIRE_REAL_ASSETS: '1'
