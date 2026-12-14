@@ -1,0 +1,3 @@
+# Phase 0 coaching policy reference
+Run from repository root: `node --test platform/tests/*.test.mjs` (Node 22, no dependencies).
+The policy is a small tested domain reference, not production authentication or authorization. Server must load actor/relationship/resource from trusted storage; database row-level security, transaction locking, real identity verification, permissions for relationship state transitions, client history outside active relationships and persisted audit/version records must be implemented and integration-tested in subsequent phases. No public deployment or real data. See [v2 control center](../docs/v2/README.md).
