@@ -1,0 +1,45 @@
+name: Marketplace preview QA
+on:
+  pull_request:
+    branches: [main]
+    paths: ['site/marketplace/**','site/img/**','site/images/food/**','platform/tests/marketplace_preview_test.py','.github/workflows/marketplace-preview-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python platform/tests/marketplace_preview_test.py
+        env:
+          AROGYM_HTML: site/marketplace/index.html
+          AROGYM_REQUIRE_REAL_ASSETS: '1'
+      - name: Package offline review with existing images
+        run: |
+          python - <<'PY'
+          import base64, re
+          from pathlib import Path
+          site = Path('site')
+          html = (site/'marketplace/index.html').read_text()
+          def embed(m):
+              data = base64.b64encode((site/m.group(1)).read_bytes()).decode()
+              return 'src="data:image/webp;base64,'+data+'"'
+          html, n = re.subn(r'src="https://arogym\.pages\.dev/((?:img|images/food)/[^"]+\.webp)"', embed, html)
+          assert n == 6, n
+          out=Path('review');out.mkdir(exist_ok=True)
+          (out/'index.html').write_text(html)
+          for size in (375,1440):
+              (out/f'preview-{size}.png').write_bytes((site/f'marketplace/preview-{size}.png').read_bytes())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marketplace-design-review
+          path: review/
+          retention-days: 14
