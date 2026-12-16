@@ -27,6 +27,53 @@ with sync_playwright() as p:
         assert page.locator('#founding-coach a[href="https://calendly.com/arogym/arogym-consultation"]').count()==1
         assert page.locator('a[href="mailto:arogym.us@gmail.com?subject=AROGYM%20trainer%20interest"]').count()==1
         assert page.locator('form, input[type=password], input[type=email]').count()==0
+        assert page.locator('#navlinks a[href="#pricing"]').count()==1
+        assert page.locator('#group-price').inner_text()=='$79'
+        assert page.locator('#personal-price').inner_text()=='$119'
+        assert page.locator('#couples-offer').is_visible()
+        assert not page.locator('#india-fallback').is_visible()
+        assert not page.locator('#earn-fallback').is_visible()
+        assert page.locator('#group-cta').get_attribute('href')=='/#pricing'
+        page.locator('#price-region').select_option('INR')
+        assert page.locator('#group-price').inner_text()=='₹999–₹1,499'
+        assert page.locator('#personal-price').inner_text()=='₹2,999'
+        assert page.locator('#premium-price').inner_text()=='₹5,999–₹9,999'
+        assert 'not converted USD' in page.locator('#price-note').inner_text()
+        assert not page.locator('#couples-offer').is_visible()
+        assert page.locator('#group-cta').get_attribute('href')=='https://calendly.com/arogym/arogym-consultation'
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), w
+        page.locator('#price-region').select_option('USD')
+        assert page.locator('#couples-offer').is_visible()
+        assert page.locator('#group-price').inner_text()=='$79'
+        assert page.locator('#earn-gross').inner_text()=='$2,380.00'
+        assert page.locator('#earn-fee').inner_text()=='$357.00'
+        assert page.locator('#earn-net').inner_text()=='$2,023.00'
+        page.locator('#earn-rate').select_option('10')
+        assert page.locator('#earn-net').inner_text()=='$2,142.00'
+        page.locator('#earn-rate').select_option('7')
+        assert page.locator('#earn-net').inner_text()=='$2,213.40'
+        assert 'Future scenario only' in page.locator('#earn-status').inner_text()
+        page.locator('#earn-rate').select_option('15')
+        page.locator('#earn-currency').select_option('INR')
+        assert page.locator('#earn-price').input_value()=='2999'
+        assert page.locator('#earn-gross').inner_text()=='₹59,980.00'
+        assert page.locator('#earn-fee').inner_text()=='₹8,997.00'
+        assert page.locator('#earn-net').inner_text()=='₹50,983.00'
+        page.locator('#earn-clients').fill('0')
+        assert page.locator('#earn-net').inner_text()=='₹0.00'
+        page.locator('#earn-clients').fill('1.5')
+        assert page.locator('#earn-net').inner_text()=='—'
+        page.locator('#earn-clients').fill('20')
+        page.locator('#earn-price').fill('')
+        assert page.locator('#earn-net').inner_text()=='—'
+        page.locator('#earn-currency').select_option('USD')
+        page.locator('#earn-price').fill('1.03')
+        page.locator('#earn-clients').fill('3')
+        assert page.locator('#earn-fee').inner_text()=='$0.45'
+        assert page.locator('#earn-net').inner_text()=='$2.64'
+        page.locator('#earn-price').fill('119')
+        page.locator('#earn-clients').fill('20')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), w
         page.locator('#language').select_option('hindi')
         assert page.locator('#no-match').is_visible() and not page.locator('#founding-coach').is_visible()
         page.locator('.reset').click()
@@ -65,12 +112,19 @@ with sync_playwright() as p:
         assert not missing,missing
         if w in (375,1440):
             page.evaluate('window.scrollTo(0,0)');page.screenshot(path=str(html.with_name(f'preview-{w}.png')),full_page=True)
-        print(f'PASS {w}px: layout, navigation, filters, empty state, booking, trainer enquiry, details, {"real assets" if real else "offline image fallback"}; no JS errors')
+        print(f'PASS {w}px: layout, navigation, filters, pricing, earnings, empty state, booking, trainer enquiry, details, {"real assets" if real else "offline image fallback"}; no JS errors')
         page.close()
     page=b.new_page(viewport={'width':375,'height':900},java_script_enabled=False)
     page.route('https://arogym.pages.dev/**',lambda r:r.abort())
     page.set_content(html.read_text())
     assert page.locator('#navlinks a[href="#find"]').is_visible()
+    assert page.locator('#group-price').inner_text()=='$79'
+    assert page.locator('#personal-price').inner_text()=='$119'
+    assert not page.locator('#price-region').is_visible()
+    assert not page.locator('#earnings-estimate').is_visible()
+    assert page.locator('#india-fallback').is_visible()
+    assert page.locator('#earn-fallback').is_visible()
+
     assert page.locator('#founding-coach a[href="https://calendly.com/arogym/arogym-consultation"]').is_visible()
     page.close(); b.close()
     print('PASS no-JavaScript mobile navigation and booking fallback')
