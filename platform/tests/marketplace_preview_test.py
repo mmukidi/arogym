@@ -31,6 +31,8 @@ with sync_playwright() as p:
         assert page.locator('#group-price').inner_text()=='$79'
         assert page.locator('#personal-price').inner_text()=='$119'
         assert page.locator('#couples-offer').is_visible()
+        assert not page.locator('#india-fallback').is_visible()
+        assert not page.locator('#earn-fallback').is_visible()
         assert page.locator('#group-cta').get_attribute('href')=='/#pricing'
         page.locator('#price-region').select_option('INR')
         assert page.locator('#group-price').inner_text()=='₹999–₹1,499'
@@ -120,7 +122,8 @@ with sync_playwright() as p:
     assert page.locator('#personal-price').inner_text()=='$119'
     assert not page.locator('#price-region').is_visible()
     assert not page.locator('#earnings-estimate').is_visible()
-    assert page.get_by_text('India indicative monthly guide',exact=False).is_visible()
+    assert page.locator('#india-fallback').is_visible()
+    assert page.locator('#earn-fallback').is_visible()
 
     assert page.locator('#founding-coach a[href="https://calendly.com/arogym/arogym-consultation"]').is_visible()
     page.close(); b.close()
