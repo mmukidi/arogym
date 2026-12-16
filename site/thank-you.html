@@ -54,24 +54,24 @@
       <li class="reveal">
         <h2>1. Fill the health form (PAR-Q)</h2>
         <p>Required before you join a live class. It helps the coaching team know if you should check with a doctor first.</p>
-        <!-- TODO: Tally PAR-Q / health form URL -->
-        <a class="btn btn--primary" href="#" data-config="tallyHealth" data-config-mode="href" data-todo="tally-health">Open the health form</a>
-        <p class="todo-note">TODO: paste the live Tally PAR-Q link in config.js (tallyHealth).</p>
+        <!-- TODO: Tally PAR-Q / health form URL. Hidden until tallyHealth is an https URL. -->
+        <a class="btn btn--primary" data-config="tallyHealth" data-config-mode="href" data-todo="tally-health" hidden>Open the health form</a>
+        <p class="todo-note" hidden>TODO: paste the live Tally PAR-Q link in config.js (tallyHealth).</p>
       </li>
       <li class="reveal">
         <h2>2. Sign the waiver</h2>
         <p>Also required. Take a minute, read it, and submit.</p>
-        <!-- TODO: Tally waiver URL -->
-        <a class="btn btn--primary" href="#" data-config="tallyWaiver" data-config-mode="href" data-todo="tally-waiver">Open the waiver</a>
-        <p class="todo-note">TODO: paste the live Tally waiver link in config.js (tallyWaiver).</p>
+        <!-- TODO: Tally waiver URL. Hidden until tallyWaiver is an https URL. -->
+        <a class="btn btn--primary" data-config="tallyWaiver" data-config-mode="href" data-todo="tally-waiver" hidden>Open the waiver</a>
+        <p class="todo-note" hidden>TODO: paste the live Tally waiver link in config.js (tallyWaiver).</p>
       </li>
       <li class="reveal">
         <h2>3. Get Zoom and community details</h2>
         <p>Once both forms are in, we’ll send the class Zoom link and a short onboarding note — what to set up, when to arrive, how to say hello. WhatsApp or email reminders will follow the same path.</p>
-        <!-- TODO: Zoom onboarding / WhatsApp invite -->
-        <p><!-- TODO: Zoom join details --><a href="#" data-config="zoomInfo" data-config-mode="href" data-todo="zoom-info">Zoom details (coming)</a></p>
-        <p><!-- TODO: WhatsApp community invite --><a href="#" data-config="whatsapp" data-config-mode="href" data-todo="whatsapp">WhatsApp / email community (coming)</a></p>
-        <p class="todo-note">TODO: add Zoom and WhatsApp URLs in config.js (zoomInfo, whatsapp).</p>
+        <!-- TODO: Zoom onboarding / WhatsApp invite. Hidden until zoomInfo / whatsapp are https URLs. -->
+        <p hidden data-show-when="zoomInfo"><a data-config="zoomInfo" data-config-mode="href" data-todo="zoom-info" hidden>Zoom details</a></p>
+        <p hidden data-show-when="whatsapp"><a data-config="whatsapp" data-config-mode="href" data-todo="whatsapp" hidden>WhatsApp community</a></p>
+        <p class="todo-note" hidden>TODO: add Zoom and WhatsApp URLs in config.js (zoomInfo, whatsapp).</p>
       </li>
       <li class="reveal">
         <h2>4. Put the dates on your calendar</h2>
@@ -95,9 +95,9 @@
     </div>
   </footer>
 
-  <div class="cta-bar" role="region" aria-label="Health form">
+  <div class="cta-bar" role="region" aria-label="Health form" data-show-when="tallyHealth" hidden>
     <p class="cta-bar__meta"><strong>Next step</strong><br>PAR-Q + waiver</p>
-    <a class="btn btn--primary" href="#" data-config="tallyHealth" data-config-mode="href" data-todo="tally-health">Health form</a>
+    <a class="btn btn--primary" data-config="tallyHealth" data-config-mode="href" data-todo="tally-health" hidden>Health form</a>
   </div>
 
   <script src="config.js" defer></script>
