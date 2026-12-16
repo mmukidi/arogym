@@ -1,0 +1,49 @@
+name: AROGYM v2 quality
+on:
+  pull_request:
+  push:
+    branches:
+      - 'v2/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  domain-and-http:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Foundation, relationship, commerce and HTTP tests
+        run: node --test platform/tests/*.test.mjs
+      - name: Check browser source
+        run: node --check platform/demo/demo.js
+  browser-journey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - name: Configure browser
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            google-chrome --version
+            echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Integrated synthetic browser journeys
+        run: python platform/tests/marketplace_demo_browser_test.py
+      - name: Existing public marketplace regression
+        run: python platform/tests/marketplace_preview_test.py
+        env:
+          AROGYM_HTML: site/marketplace/index.html
+          AROGYM_REQUIRE_REAL_ASSETS: '1'
