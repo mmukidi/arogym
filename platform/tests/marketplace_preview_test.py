@@ -4,6 +4,8 @@ import os
 html = Path(os.environ.get('AROGYM_HTML', str(Path(__file__).with_name('index.html')))).resolve()
 site = html.parent.parent
 real = os.environ.get('AROGYM_REQUIRE_REAL_ASSETS') == '1'
+def document():
+    return html.read_text().replace('<link rel="stylesheet" href="/coaching-hero.css">','<style>'+(site/'coaching-hero.css').read_text()+'</style>')
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None, args=['--no-sandbox'])
     for w in (320, 375, 768, 1440):
@@ -19,7 +21,7 @@ with sync_playwright() as p:
                 missing.append(path)
             r.abort()
         page.route('https://arogym.pages.dev/**', route)
-        page.set_content(html.read_text())
+        page.set_content(document())
         assert page.locator('h1').count()==1
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), w
         assert page.locator('nav a').count()==5
@@ -116,7 +118,7 @@ with sync_playwright() as p:
         page.close()
     page=b.new_page(viewport={'width':375,'height':900},java_script_enabled=False)
     page.route('https://arogym.pages.dev/**',lambda r:r.abort())
-    page.set_content(html.read_text())
+    page.set_content(document())
     assert page.locator('#navlinks a[href="#find"]').is_visible()
     assert page.locator('#group-price').inner_text()=='$79'
     assert page.locator('#personal-price').inner_text()=='$119'
