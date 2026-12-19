@@ -976,7 +976,7 @@
           { value: "separate", label: "Can’t cook separate “diet food”" },
           { value: "festivals", label: "Veg days, festivals & weekend potlucks" },
           { value: "late-calls", label: "Late dinners & 3 PM slump around work calls" },
-          { value: "charts", label: "Tired of strict meal charts" }
+          { value: "charts", label: "Tired of being told to cook a separate menu" }
         ]
       },
       {
@@ -1093,7 +1093,7 @@
         separate: "without cooking separate “diet food” from your family",
         festivals: "flexing naturally around veg days, festivals, and weekend potlucks",
         "late-calls": "working around late work calls and afternoon energy dips",
-        charts: "with zero rigid meal charts or calorie rules"
+        charts: "without a separate menu from the rest of your family"
       }[answers.hurdle];
 
       var foodLine = "On food, your coach builds everyday habits around your " + foodName + " home cooking, " + hurdlePhrase + ".";

@@ -46,32 +46,26 @@
   <main id="main" class="wrap">
     <header class="page-head reveal">
       <p class="hero__eyebrow te">మన 60 రోజులు</p>
-      <h1>You’re in. Emi parledu — next, the forms.</h1>
-      <p class="section__lead">Thank you for enrolling in the AROGYM 60-day program. AROGYM is a live coaching platform for US Telugu professionals and families. Complete these steps so we can send your Zoom link.</p>
+      <h1>You’re in. Emi parledu — next, a quick note.</h1>
+      <p class="section__lead">Thank you for enrolling in the AROGYM 60-day program. AROGYM is a live coaching platform for US Telugu professionals and families. The health form and waiver are not linked on this page. Book a consult or email us and we will send the secure links. Please keep health details out of email.</p>
     </header>
 
     <ol class="next">
       <li class="reveal">
-        <h2>1. Fill the health form (PAR-Q)</h2>
-        <p>Required before you join a live class. It helps the coaching team know if you should check with a doctor first.</p>
-        <!-- TODO: Tally PAR-Q / health form URL -->
-        <a class="btn btn--primary" href="#" data-config="tallyHealth" data-config-mode="href" data-todo="tally-health">Open the health form</a>
-        <p class="todo-note">TODO: paste the live Tally PAR-Q link in config.js (tallyHealth).</p>
+        <h2>1. Ask for the health form</h2>
+        <p>A short health form is required before your first live class. This page does not host it. Book a free consult, or email us to ask for the secure link. Do not put health details in the email.</p>
+        <a class="btn btn--primary" href="https://calendly.com/arogym/arogym-consultation">Book a free 30-min consult</a>
       </li>
       <li class="reveal">
-        <h2>2. Sign the waiver</h2>
-        <p>Also required. Take a minute, read it, and submit.</p>
-        <!-- TODO: Tally waiver URL -->
-        <a class="btn btn--primary" href="#" data-config="tallyWaiver" data-config-mode="href" data-todo="tally-waiver">Open the waiver</a>
-        <p class="todo-note">TODO: paste the live Tally waiver link in config.js (tallyWaiver).</p>
+        <h2>2. Ask for the waiver</h2>
+        <p>The waiver is also required before class. Email us and we will send the link. Do not attach the signed form here.</p>
+        <a class="btn btn--primary" href="mailto:arogym.us@gmail.com?subject=AROGYM%20waiver%20link">Email for the waiver link</a>
       </li>
       <li class="reveal">
-        <h2>3. Get Zoom and community details</h2>
-        <p>Once both forms are in, we’ll send the class Zoom link and a short onboarding note — what to set up, when to arrive, how to say hello. WhatsApp or email reminders will follow the same path.</p>
-        <!-- TODO: Zoom onboarding / WhatsApp invite -->
-        <p><!-- TODO: Zoom join details --><a href="#" data-config="zoomInfo" data-config-mode="href" data-todo="zoom-info">Zoom details (coming)</a></p>
-        <p><!-- TODO: WhatsApp community invite --><a href="#" data-config="whatsapp" data-config-mode="href" data-todo="whatsapp">WhatsApp / email community (coming)</a></p>
-        <p class="todo-note">TODO: add Zoom and WhatsApp URLs in config.js (zoomInfo, whatsapp).</p>
+        <h2>3. Zoom and community details</h2>
+        <p>Class Zoom details and the WhatsApp invite are not posted on this page yet. Email us and we will reply with what is ready. If a live link is added later, these buttons will use it.</p>
+        <p><a id="zoom-link" href="mailto:arogym.us@gmail.com?subject=AROGYM%20Zoom%20details">Email for Zoom details</a></p>
+        <p><a id="whatsapp-link" href="mailto:arogym.us@gmail.com?subject=AROGYM%20community%20invite">Email for the community invite</a></p>
       </li>
       <li class="reveal">
         <h2>4. Put the dates on your calendar</h2>
@@ -95,12 +89,37 @@
     </div>
   </footer>
 
-  <div class="cta-bar" role="region" aria-label="Health form">
-    <p class="cta-bar__meta"><strong>Next step</strong><br>PAR-Q + waiver</p>
-    <a class="btn btn--primary" href="#" data-config="tallyHealth" data-config-mode="href" data-todo="tally-health">Health form</a>
+  <div class="cta-bar" role="region" aria-label="Next step">
+    <p class="cta-bar__meta"><strong>Next step</strong><br>Book a consult</p>
+    <a class="btn btn--primary" href="https://calendly.com/arogym/arogym-consultation">Book a free consult</a>
   </div>
 
   <script src="config.js" defer></script>
   <script src="calendly-popup.js" defer></script>
+  <script defer>
+  (function () {
+    var C = window.AROGYM_CONFIG || {};
+    function live(value) {
+      var url = String(value || "").trim();
+      return /^https:\/\//i.test(url) ? url : "";
+    }
+    var zoom = live(C.zoomInfo);
+    var whatsapp = live(C.whatsapp);
+    var zoomLink = document.getElementById("zoom-link");
+    var whatsappLink = document.getElementById("whatsapp-link");
+    if (zoom && zoomLink) {
+      zoomLink.href = zoom;
+      zoomLink.textContent = "Open Zoom details";
+      zoomLink.target = "_blank";
+      zoomLink.rel = "noopener noreferrer";
+    }
+    if (whatsapp && whatsappLink) {
+      whatsappLink.href = whatsapp;
+      whatsappLink.textContent = "Open the community invite";
+      whatsappLink.target = "_blank";
+      whatsappLink.rel = "noopener noreferrer";
+    }
+  })();
+  </script>
 </body>
 </html>

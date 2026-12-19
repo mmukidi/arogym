@@ -60,6 +60,11 @@ window.AROGYM_CONFIG = {
   whatsapp: "#",
   /* Mailto fallback when consultSubmit is empty. Does not reveal slots.contact. */
   contactEmail: "arogym.us@gmail.com",
+  /* Trainer application on /become-a-trainer/.
+     A https URL (for example a Tally form) is opened and, for tally.so/r/ or
+     tally.so/embed/, embedded. Leave empty to use the mailto fallback.
+     Do not put a PAR-Q or other health form here. That form stays off this site. */
+  trainerApplyFormUrl: "",
   contactEmailLabel: "",
 
   consultDurationMin: 30,
