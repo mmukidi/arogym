@@ -2,7 +2,7 @@ import test from 'node:test';
 import http from 'node:http';
 import assert from 'node:assert/strict';
 import { createDemoServer } from '../src/marketplace-demo-server.mjs';
-async function setup(t){const app=createDemoServer();const origin=await app.listen();t.after(()=>app.close());
+async function setup(t){const app=createDemoServer({allowDevPersonas:true});const origin=await app.listen();t.after(()=>app.close());
  function browser(){let cookie='',csrf='';async function call(path,data,extra={}){const h={...(cookie?{cookie}:{}),...(data!==undefined?{'content-type':'application/json',origin,'x-arogym-demo':'1','x-demo-csrf':csrf}:{}),...extra};const r=await fetch(origin+path,{method:data===undefined?'GET':'POST',headers:h,...(data===undefined?{}:{body:JSON.stringify(data)})});const set=r.headers.get('set-cookie');if(set)cookie=set.split(';')[0];const json=r.headers.get('content-type')?.includes('application/json')?await r.json():await r.text();if(path==='/api/session'&&r.ok)csrf=json.csrf;return {status:r.status,json,headers:r.headers};}
  return {call,login:role=>call('/api/session',{persona:role}),async ok(path,b){const r=await call(path,b);assert.equal(r.status,200,JSON.stringify(r.json));return r.json;}}}
  return {origin,browser};
@@ -10,8 +10,10 @@ async function setup(t){const app=createDemoServer();const origin=await app.list
 test('loopback HTTP integration: profile approval → offer → accepted checkout → verified payment → both dashboards → renewal → payout → refund',async t=>{
  const {browser}=await setup(t),coach=browser(),client=browser(),ops=browser(),outsider=browser();
  await coach.login('trainer');await client.login('customer');await ops.login('operator');await outsider.login('customer-b');
- const profile=(await coach.ok('/api/submit-profile',{})).result;assert.equal(profile.state,'submitted');assert.equal((await client.ok('/api/state')).directory.length,0);
- await ops.ok('/api/approve',{trainer:profile.id});await ops.ok('/api/founding',{trainer:profile.id});
+ const profileBody={slug:'demo-coach',name:'Demo Trainer · Kiran',bio:'Synthetic profile for testing AROGYM workflows only.',languages:['Telugu','English'],goals:['Strength','General fitness'],formats:['Online','Home'],timeZone:'Asia/Kolkata'};
+ const profile=(await coach.ok('/api/submit-profile',profileBody)).result;assert.equal(profile.state,'submitted');assert.equal((await coach.ok('/api/state')).identity.profile.name,profileBody.name);assert.equal((await client.ok('/api/state')).directory.length,0);
+ await ops.ok('/api/approve',{trainer:profile.id});
+ const founded=await ops.ok('/api/founding',{trainer:profile.id});assert.equal(founded.state.queue.applications.find(t=>t.id===profile.id).founding,true);
  const o=(await coach.ok('/api/offer',{name:'Sample Personal',kind:'personal',currency:'USD',amount:11900,inclusions:['Sample plan']})).result;
  assert.equal((await client.ok('/api/state')).offers[0].id,o.id);
  const rel=(await client.ok('/api/request',{trainer:profile.id,consent:'pilot-v1'})).result.id;
@@ -53,6 +55,7 @@ test('HTTP transport: no public private state; CSRF, wrong origin, forged person
  assert.equal((await b.call('/api/request',{trainer:'x',consent:'pilot-v1'},{'x-demo-csrf':'forged'})).status,403);
  assert.equal((await b.call('/api/request',{trainer:'x',consent:'pilot-v1'},{origin:'https://evil.example'})).status,403);
  assert.equal((await b.call('/api/request',{trainer:'x',consent:'pilot-v1'},{'content-type':'text/plain'})).status,415);
+ assert.equal((await b.call('/api/request',{trainer:'x',consent:'pilot-v1'},{'content-type':'application/json; charset=utf-8'})).status,403);
  assert.equal((await b.call('/api/approve',{trainer:'x',operator:true})).status,403);
  const unsafe=await new Promise((resolve,reject)=>http.get(origin+'/',{headers:{host:'evil.example'}},r=>{r.resume();resolve(r.statusCode)}).on('error',reject));assert.equal(unsafe,403);
  assert.equal((await b.call('/api/test-pay',{invoice:'x'})).status,403);

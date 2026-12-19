@@ -1,4 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AROGYM | Marketplace practice</title><link rel="stylesheet" href="/demo.css"><script src="/demo.js" defer></script></head><body>
-<a href="#main" class="skip">Skip to main content</a><header><div class="wrap top"><a href="/" class="brand">AROGYM<span> Marketplace</span></a><span class="environment">Synthetic test workspace</span></div></header><main class="wrap" id="main"><div class="intro"><div><p class="eyebrow">MARKETPLACE PRACTICE</p><h1>Your coaching, connected.</h1><p>Explore the full journey using sample accounts. No real payments, identity verification or health information.</p></div></div>
-<section class="switcher" aria-label="Choose a test account"><div><h2>Choose a practice account</h2><p>Each account has its own permissions. Switch roles to see the same booking from both sides.</p></div><div class="role-buttons"><button data-persona="customer">Customer</button><button data-persona="trainer">Trainer</button><button data-persona="operator">Operator</button><details><summary>Isolation test accounts</summary><div class="role-buttons"><button data-persona="customer-b">Customer B</button><button data-persona="trainer-b">Trainer B</button></div></details></div></section>
-<p id="status" role="status" aria-live="polite"></p><div id="dashboard"><div class="empty"><h2>Start with a practice account.</h2><p>Submit and approve a trainer, publish a package, request coaching and simulate the first payment.</p></div></div></main><footer class="wrap"><span>AROGYM · Test environment only</span><span>All monetary values are simulations.</span></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AROGYM | Marketplace practice</title>
+<link rel="stylesheet" href="/demo.css">
+<script src="/demo.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<header><div class="wrap top"><a href="/" class="brand">AROGYM<span> Marketplace</span></a><span class="environment">Synthetic test workspace</span></div></header>
+<main class="wrap" id="main">
+<div class="intro"><div><p class="eyebrow">MARKETPLACE PRACTICE</p><h1>Your coaching, connected.</h1><p>Local development reference only. Sign-in, SQLite storage and the payment simulator are synthetic. They are not production authentication, PostgreSQL or Stripe. No real payments, health information or identity documents.</p></div></div>
+<section id="auth" class="switcher" aria-label="Local synthetic sign in">
+<div><h2>Local synthetic sign in</h2><p>Passwords stay on this machine. Email is not sent. Verification and reset tokens are shown here so the flow can be exercised. Operator accounts are provisioned by server configuration only: operator@local.test / local-operator-pass.</p></div>
+<div>
+<div class="role-buttons" id="auth-tabs">
+<button type="button" data-auth-tab="login">Log in</button>
+<button type="button" data-auth-tab="signup">Sign up</button>
+<button type="button" data-auth-tab="verify">Verify email</button>
+<button type="button" data-auth-tab="reset">Reset password</button>
+</div>
+<form id="form-login" data-auth-form="login"><label>Login email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label>Login password<input name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="200"></label><button class="primary">Log in</button></form>
+<form id="form-signup" data-auth-form="signup" hidden><label>Sign-up email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label>Sign-up password<input name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label><label>Account role<select name="role" required><option value="customer">Customer</option><option value="trainer">Trainer</option></select></label><button class="primary">Create local account</button></form>
+<form id="form-verify" data-auth-form="verify" hidden><label>Verification token<input name="token" required minlength="48" maxlength="48" autocomplete="off"></label><button class="primary">Verify email</button></form>
+<form id="form-reset" data-auth-form="reset" hidden><label>Reset email<input name="email" type="email" autocomplete="username" required maxlength="254"></label><button type="submit" name="step" value="request">Show reset token</button><label>Reset token<input name="token" minlength="48" maxlength="48" autocomplete="off"></label><label>New password<input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="200"></label><button type="submit" name="step" value="confirm">Set new password</button></form>
+<p id="local-token" class="token"></p>
+</div>
+</section>
+<section class="switcher" id="switcher" hidden aria-label="Choose a test account"><div><h2>Choose a practice account</h2><p>Dev-only persona switch. Open this page with ?dev=1 and start the server with AROGYM_DEMO_PERSONAS=1. This is not authentication.</p></div><div class="role-buttons"><button type="button" data-persona="customer">Customer</button><button type="button" data-persona="trainer">Trainer</button><button type="button" data-persona="operator">Operator</button><details><summary>Isolation test accounts</summary><div class="role-buttons"><button type="button" data-persona="customer-b">Customer B</button><button type="button" data-persona="trainer-b">Trainer B</button></div></details></div></section>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="dashboard"><div class="empty"><h2>Start with a practice account.</h2><p>Sign up, or use the dev persona switch when it is explicitly enabled. Submit and approve a trainer, publish a package, request coaching and simulate the first payment.</p></div></div>
+</main>
+<footer class="wrap"><span>AROGYM · Synthetic local reference only</span><span>All monetary values are simulations.</span></footer>
+</body>
+</html>
