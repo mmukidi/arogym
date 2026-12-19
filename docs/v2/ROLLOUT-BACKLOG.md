@@ -1,0 +1,20 @@
+# Sequential rollout and backlog
+Each row is an epic with acceptance criteria in TEST-MATRIX.md. Within each phase split work into reviewable PRs; P0 means foundation phase here, not issue severity. No phase status is complete until evidence and approval recorded. Dates are not commitments.
+
+| Phase | Backlog (IDs and deliverables) | Dependency / exit |
+|---|---|---|
+| 0 — Foundations | V2-001 product/UX scope and ADR; V2-002 domain authorization/lifecycle/version reference; V2-003 automated CI and branch policy; V2-004 provider, privacy, domain, coach scope and media-license decisions | Owner approves design/architecture; local tests, CI, threat model, staging setup; no real data |
+| 1 — Public design | V2-101 component tokens and responsive homepage; V2-102 searchable trainer profiles and public filtering; V2-103 licensed lightweight 3D hero with reduced-motion/2D fallback; V2-104 technical SEO, public content and accessibility; V2-105 preserve existing campaign links | P0 gate; visual signoff, browser/SEO/performance and existing site regression |
+| 2 — Identity and marketplace | V2-201 common login/registration/verify/reset/MFA; V2-202 approved coach profile onboarding; V2-203 consultation, offers, availability, matching; V2-204 relationship creation and consent; V2-205 DB migrations/RLS and API policy | P1 gate; two-account real staging integration, unauthorized-access tests |
+| 3 — Shared coaching workspace | V2-301 trainer/client dashboards and same workspace; V2-302 exercise plan builder/templates, immutable versions; V2-303 client workout logs/checkins/progress; V2-304 private real-time chat and notifications; V2-305 end/suspend/transfer access and client history | P2 gate; cross-account E2E, concurrency, retention and access regression |
+| 4 — Nutrition and media | V2-401 reviewed food/recipe data and diet plan builder; V2-402 mobile meal photo uploads and private storage; V2-403 review queue, contextual replies and notifications; V2-404 supplement scope/education; V2-405 export/delete and media lifecycle | P3 gate; upload abuse/privacy tests, qualified content review, two-role meal flow |
+| 5 — Commerce and pilot | V2-501 hosted checkout and billing; V2-502 marketplace onboarding/payouts after regional review; V2-503 signed webhook/idempotent reconciliation/refunds; V2-504 reviews and support/admin moderation; V2-505 secure adult pilot, runbook/restore and metrics | P4 gate; sandbox payment tests, legal signoff, closed pilot and rollback drill before launch |
+| 6 — 3D studio and discoverability | V2-601 licensed body model with muscle picking/rotation; V2-602 initial 30 reviewed exercise demonstrations; V2-603 exercise search and plan integration; V2-604 nutrition tools/recipes, SEO and monitoring | P5 gate; content/licensing approval, GPU and accessibility fallback tests |
+| 7 — Intelligence and growth | V2-701 opt-in AI meal suggestions with correction; V2-702 coach-reviewed drafts/summaries with sourced evidence; V2-703 AI privacy/safety evaluations; V2-704 localization, gym and wearables discovery; V2-705 growth and retention experiments | P6 gate; privacy/clinical safety review, evaluation thresholds and monitored opt-in rollout |
+
+## Release ownership
+Product owner approves scope and UX; engineering owns implementation and test evidence; independent reviewer checks authorization and release; coach and qualified nutrition professional approve applicable content; operations/legal approve marketplace policies and countries. Names other than founding coach are unassigned. Backlog issue per phase tracks linked sub-items; do not close parent until every item is accepted.
+
+## Launch measures
+Baseline before target claims: verified trainer rate, onboarding success, time to first plan, upload success, feedback turnaround, 7/30-day retention, conversion, dispute/refund rate, verified review volume and satisfaction. Targets: 100% listed trainer verification, zero known critical/high privacy/auth vulnerabilities, 99%+ upload success, 4.8+ genuine satisfaction as aspiration, p75 LCP <=2.5s/INP <=200ms/CLS <=0.1, WCAG 2.2 AA. No review gating or fabricated metrics.
+
