@@ -168,6 +168,21 @@ window.AROGYM_CONFIG = {
     }
   });
 
+  // WhatsApp link only when a real https URL and a visible label exist.
+  document.querySelectorAll("[data-whatsapp-mount]").forEach((mount) => {
+    mount.replaceChildren();
+    const url = String(C.whatsappChat || "").trim();
+    const label = String(C.whatsappNumberLabel || "").trim();
+    if (!/^https:\/\//i.test(url) || !label) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    mount.appendChild(link);
+    mount.appendChild(document.createElement("br"));
+  });
+
   // Hidden slots: reveal only when the flag is on
   const slots = C.slots || {};
   document.querySelectorAll("[data-slot]").forEach((el) => {

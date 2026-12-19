@@ -9,18 +9,35 @@
   var CONSULT_URL = "https://calendly.com/arogym/arogym-consultation";
   var seenBookings = Object.create(null);
 
-  function isConsultLink(link) {
-    var href = link && (link.href || link.getAttribute("href") || "");
-    if (!href) return false;
+  function linkHref(link) {
+    try {
+      if (link && link.href) return link.href;
+    } catch (err) {}
+    return (link && link.getAttribute && link.getAttribute("href")) || "";
+  }
+
+  function parsedConsult(link) {
+    var href = linkHref(link);
+    if (!href) return null;
     try {
       var url = new URL(href, window.location.href);
       var path = url.pathname.replace(/\/+$/, "");
-      return url.protocol === "https:" &&
-        url.hostname === "calendly.com" &&
-        path === "/arogym/arogym-consultation";
-    } catch (err) {
-      return href.indexOf(CONSULT_URL) === 0;
-    }
+      if (url.protocol === "https:" &&
+          url.hostname === "calendly.com" &&
+          path === "/arogym/arogym-consultation") {
+        return url;
+      }
+    } catch (err) {}
+    return null;
+  }
+
+  function isConsultLink(link) {
+    return !!parsedConsult(link);
+  }
+
+  function consultPopupUrl(link) {
+    var url = parsedConsult(link);
+    return url ? url.toString() : CONSULT_URL;
   }
 
   document.addEventListener("click", function (e) {
@@ -30,7 +47,7 @@
     if (!link || !isConsultLink(link)) return;
     if (window.Calendly && typeof window.Calendly.initPopupWidget === "function") {
       e.preventDefault();
-      window.Calendly.initPopupWidget({ url: 'https://calendly.com/arogym/arogym-consultation' });
+      window.Calendly.initPopupWidget({ url: consultPopupUrl(link) });
     }
   });
 

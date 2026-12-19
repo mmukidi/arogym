@@ -43,8 +43,13 @@ with sync_playwright() as p:
         assert 'not converted USD' in page.locator('#price-note').inner_text()
         assert not page.locator('#couples-offer').is_visible()
         assert page.locator('#group-cta').get_attribute('href')=='https://calendly.com/arogym/arogym-consultation'
+        assert page.locator('#group-cta').get_attribute('target')=='_blank'
+        assert 'noopener' in (page.locator('#group-cta').get_attribute('rel') or '')
+        assert 'noreferrer' in (page.locator('#group-cta').get_attribute('rel') or '')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), w
         page.locator('#price-region').select_option('USD')
+        assert page.locator('#group-cta').get_attribute('href')=='/#pricing'
+        assert page.locator('#group-cta').get_attribute('target') is None
         assert page.locator('#couples-offer').is_visible()
         assert page.locator('#group-price').inner_text()=='$79'
         assert page.locator('#earn-gross').inner_text()=='$2,380.00'

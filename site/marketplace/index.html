@@ -57,7 +57,10 @@ const region=byId('price-region');
 function renderGuide(){
  const p=guides[region.value]; if(!p)return;
  for(const [id,key] of Object.entries({'group-price':'group','group-state':'groupState','group-desc':'groupDesc','personal-price':'personal','personal-desc':'personalDesc','premium-price':'premium','group-cta':'groupCta'}))byId(id).textContent=p[key];
- byId('group-cta').setAttribute('href',p.groupHref);
+ const cta=byId('group-cta');
+ cta.setAttribute('href',p.groupHref);
+ if(/^https?:\/\//i.test(p.groupHref)){cta.setAttribute('target','_blank');cta.setAttribute('rel','noopener noreferrer');}
+ else{cta.removeAttribute('target');cta.removeAttribute('rel');}
  byId('couples-offer').hidden=region.value!=='USD';
  byId('price-note').textContent=p.note+' No separate marketplace booking fee is planned. Final trainer price, applicable taxes, availability, inclusions and cancellation terms will be confirmed before enrollment. Marketplace checkout is not available.';
 }
