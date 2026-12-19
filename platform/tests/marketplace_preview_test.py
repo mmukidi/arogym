@@ -57,9 +57,9 @@ with sync_playwright() as p:
         assert page.locator('#earn-net').inner_text()=='$2,023.00'
         page.locator('#earn-rate').select_option('10')
         assert page.locator('#earn-net').inner_text()=='$2,142.00'
-        page.locator('#earn-rate').select_option('7')
-        assert page.locator('#earn-net').inner_text()=='$2,213.40'
-        assert 'Future scenario only' in page.locator('#earn-status').inner_text()
+        assert 'Founding offer scenario' in page.locator('#earn-status').inner_text()
+        assert page.locator('#earn-rate option[value="7"]').count()==0
+        assert '7%' not in page.locator('#earnings-estimate').inner_text()
         page.locator('#earn-rate').select_option('15')
         page.locator('#earn-currency').select_option('INR')
         assert page.locator('#earn-price').input_value()=='2999'
