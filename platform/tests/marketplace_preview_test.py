@@ -27,7 +27,7 @@ with sync_playwright() as p:
         assert page.locator('nav a').count()==5
         assert page.locator('#founding-coach').is_visible()
         assert page.locator('#founding-coach a[href="https://calendly.com/arogym/arogym-consultation"]').count()==1
-        assert page.locator('a[href="mailto:arogym.us@gmail.com?subject=AROGYM%20trainer%20interest"]').count()==1
+        assert page.locator('a[href="/become-a-trainer/"]').count()>=2
         assert page.locator('form, input[type=password], input[type=email]').count()==0
         assert page.locator('#navlinks a[href="#pricing"]').count()==1
         assert page.locator('#group-price').inner_text()=='$79'
@@ -76,20 +76,22 @@ with sync_playwright() as p:
         page.locator('#earn-price').fill('119')
         page.locator('#earn-clients').fill('20')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), w
-        page.locator('#language').select_option('hindi')
-        assert page.locator('#no-match').is_visible() and not page.locator('#founding-coach').is_visible()
-        page.locator('.reset').click()
-        assert page.locator('#founding-coach').is_visible()
-        page.locator('#budget').select_option('50')
-        assert page.locator('#no-match').is_visible()
+        assert page.locator('#language option[value="hindi"]').count()==0
+        assert page.locator('#format option[value="inperson"]').count()==0
+        assert page.locator('#budget option[value="50"]').count()==0
+        assert page.locator('#schedule option[value="other"]').count()==0
+        assert page.locator('#format option[value="online"]').count()==1
+        recovery = page.locator('#no-match').text_content()
+        assert 'Reset filters' in recovery
+        assert 'Book a free 30-min consult' in recovery
+        assert 'Are you a Telugu coach? Apply to join' in recovery
+        page.locator('#language').select_option('telugu')
+        page.locator('#format').select_option('online')
         page.locator('#budget').select_option('100')
-        assert page.locator('#founding-coach').is_visible()
-        page.locator('#format').select_option('inperson')
-        assert page.locator('#no-match').is_visible()
-        page.locator('.reset').click()
-        page.locator('#schedule').select_option('other')
-        assert page.locator('#no-match').is_visible()
         page.locator('#schedule').select_option('india-morning')
+        assert page.locator('#founding-coach').is_visible() and not page.locator('#no-match').is_visible()
+        page.locator('.reset').click()
+        assert page.locator('#goal').input_value()==''
         assert page.locator('#founding-coach').is_visible()
         page.locator('.reset').click()
         page.locator('[data-goal=mobility]').click()
@@ -102,7 +104,7 @@ with sync_playwright() as p:
             page.keyboard.press('Escape')
             assert not page.locator('#navlinks').is_visible()
             page.locator('.menu').click()
-            page.locator('#navlinks a[href="#trainers"]').click()
+            page.locator('#navlinks a[href="#how"]').click()
             assert not page.locator('#navlinks').is_visible()
         page.locator('img').evaluate_all('(els)=>els.forEach(e=>e.loading="eager")')
         if real:
