@@ -38,8 +38,10 @@ with sync_playwright() as p:
             else:
                 page.locator('.cover-links a[href="#find"]').click()
                 assert page.url.endswith('#find')
-                page.locator('.cover-links a[href="#trainers"]').click()
-                assert page.url.endswith('#trainers')
+                page.locator('.cover-links a[href="/become-a-trainer/"]').click()
+                assert '/become-a-trainer' in page.url
+                assert page.locator('h1').count()==1
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         page.close()
         print('PASS hero routes, motion preference, responsive image and actions',width)
     b.close()

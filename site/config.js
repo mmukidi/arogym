@@ -60,6 +60,11 @@ window.AROGYM_CONFIG = {
   whatsapp: "#",
   /* Mailto fallback when consultSubmit is empty. Does not reveal slots.contact. */
   contactEmail: "arogym.us@gmail.com",
+  /* Trainer application on /become-a-trainer/.
+     A https URL (for example a Tally form) is opened and, for tally.so/r/ or
+     tally.so/embed/, embedded. Leave empty to use the mailto fallback.
+     Do not put a PAR-Q or other health form here. That form stays off this site. */
+  trainerApplyFormUrl: "",
   contactEmailLabel: "",
 
   consultDurationMin: 30,
@@ -161,6 +166,21 @@ window.AROGYM_CONFIG = {
     } else {
       el.textContent = String(val);
     }
+  });
+
+  // WhatsApp link only when a real https URL and a visible label exist.
+  document.querySelectorAll("[data-whatsapp-mount]").forEach((mount) => {
+    mount.replaceChildren();
+    const url = String(C.whatsappChat || "").trim();
+    const label = String(C.whatsappNumberLabel || "").trim();
+    if (!/^https:\/\//i.test(url) || !label) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    mount.appendChild(link);
+    mount.appendChild(document.createElement("br"));
   });
 
   // Hidden slots: reveal only when the flag is on
