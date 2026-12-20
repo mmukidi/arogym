@@ -9,9 +9,9 @@ const base='2026-12-16T12:00:00.000Z',future='2028-12-16T12:00:00.000Z';
 const profile=slug=>({slug,name:'Synthetic '+slug,bio:'Demo profile only',languages:['Telugu','English'],goals:['Strength'],formats:['Online'],timeZone:'Asia/Kolkata'});
 const identity=t=>['coach','coach-b','client','client-b','operator'].includes(t)?{verified:true,subject:t}:null;
 const plan={name:'Personal coaching',kind:'personal',currency:'USD',amount:11900,inclusions:['Individual plan','Weekly check-ins']};
-function setup(t,{filename=':memory:',paidOnly=true,adapter=true}={}){
+function setup(t,{filename=':memory:',paidOnly=true,adapter=true,feeSchedule}={}){
  let clock=base;const gateway=createSyntheticGateway('test-only-secret-not-a-real-credential',{clock:()=>Date.parse(clock)});
- const config={filename,verifySession:identity,operatorSubjects:['operator'],now:()=>clock,paidOnly,...(adapter?{verifyPaymentEvent:gateway.verify}:{})};
+ const config={filename,verifySession:identity,operatorSubjects:['operator'],now:()=>clock,paidOnly,...(adapter?{verifyPaymentEvent:gateway.verify}:{}),...(feeSchedule?{feeSchedule}:{})};
  let s=openMarketplaceStore(config);t.after(()=>s.close());
  function approve(who='coach'){const {id}=s.submitProfile(who,profile(who));s.reviewTrainer('operator',id,'approved',{expires:future,evidence:'sample-only',scopes:['general-nutrition']});return id;}
  function accepted(tid,client='client',coach='coach'){const {id}=s.request(client,tid,CONSENT_VERSION);s.transition(coach,id,'accept');return id;}
@@ -38,4 +38,45 @@ test('disputes suspend and hold payout; won restores only after operator review'
 test('lost dispute reverses remaining charge and revokes access',t=>{const {s,checkout,event,send}=setup(t);const x=checkout();send(event(x.invoice));send(event(x.invoice,{type:'refund.succeeded',refund:'r1',amount:100}));send(event(x.invoice,{type:'dispute.opened',dispute:'d1'}));send(event(x.invoice,{type:'dispute.lost',dispute:'d1'}));assert.equal(s.earnings('coach')[0].available,0);assert.equal(s.earnings('coach')[0].held,false);assert.equal(s.billing('client',x.subscription.id).subscription.state,'ended');});
 test('payout only by operator, balance segregated by currency, duplicate reference blocked, refund debt',t=>{const {s,checkout,event,send}=setup(t);const x=checkout({offer:{currency:'INR',amount:299900}});send(event(x.invoice));const p={trainer:x.tid,currency:'INR',amount:254915,reference:'test-payout'};assert.equal(s.earnings('coach')[0].available,0);assert.throws(()=>s.simulatePayout('coach',p),/Forbidden/);assert.throws(()=>s.simulatePayout('operator',{...p,currency:'USD'}),/balance/);assert.throws(()=>s.simulatePayout('operator',{...p,amount:p.amount+1}),/balance/);s.simulatePayout('operator',p);assert.equal(s.earnings('coach')[1].available,0);assert.throws(()=>s.simulatePayout('operator',p),/reference/);send(event(x.invoice,{type:'refund.succeeded',refund:'r1',amount:x.invoice.amount}));assert.equal(s.earnings('coach')[1].available,-p.amount);assert.equal(s.earnings('coach')[1].payable,0);});
 test('suspension removes catalog and blocks unpaid activation',t=>{const {s,checkout,event,send}=setup(t);const x=checkout();s.reviewTrainer('operator',x.tid,'suspended');assert.equal(s.offers().length,0);assert.throws(()=>send(event(x.invoice)),/mismatch/);});
+test('dispute hold covers only the disputed trainer share',t=>{
+ const {s,approve,accepted,event,send}=setup(t);const tid=approve();const offer=s.publishOffer('coach',plan);
+ function buy(client){const rel=accepted(tid,client);const result=s.checkout(client,{relationship:rel,offer:offer.id,offerVersion:1,terms:TERMS_VERSION});send(event(result.invoice));return result;}
+ const first=buy('client');buy('client-b');const share=10115;
+ send(event(first.invoice,{type:'dispute.opened',dispute:'d-hold'}));
+ const usd=s.operatorQueue('operator').balances.find(b=>b.currency==='USD');
+ assert.equal(usd.held,true);assert.equal(usd.heldAmount,share);assert.equal(usd.payable,share);assert.equal(usd.available,share*2);
+ s.simulatePayout('operator',{trainer:tid,currency:'USD',amount:share,reference:'unrelated-ok'});
+ assert.throws(()=>s.simulatePayout('operator',{trainer:tid,currency:'USD',amount:1,reference:'held-no'}),/held/);
+});
+test('full refund ends the relationship so the client can request coaching again',t=>{
+ const {s,checkout,event,send}=setup(t);const x=checkout();send(event(x.invoice));
+ send(event(x.invoice,{type:'refund.succeeded',refund:'all',amount:x.invoice.amount}));
+ assert.equal(s.myRelationships('client').find(r=>r.id===x.rel).state,'ended');
+ assert.throws(()=>s.transition('operator',x.rel,'resume'),/Forbidden/);
+ const again=s.request('client',x.tid,CONSENT_VERSION);assert.equal(again.state,'requested');assert.notEqual(again.id,x.rel);
+});
+test('lost dispute ends a suspended relationship instead of leaving it stuck',t=>{
+ const {s,checkout,event,send}=setup(t);const x=checkout();send(event(x.invoice));
+ send(event(x.invoice,{type:'dispute.opened',dispute:'d1'}));
+ assert.equal(s.myRelationships('client')[0].state,'suspended');
+ send(event(x.invoice,{type:'dispute.lost',dispute:'d1'}));
+ assert.equal(s.billing('client',x.subscription.id).subscription.state,'ended');
+ assert.equal(s.myRelationships('client').find(r=>r.id===x.rel).state,'ended');
+ assert.equal(s.request('client',x.tid,CONSENT_VERSION).state,'requested');
+});
+test('processing, payout and fx fees plus trainer country are stored on the ledger',t=>{
+ const {s,approve,accepted,event,send}=setup(t,{feeSchedule:{processingBps:200,fxBps:100,payoutFlat:50}});
+ const tid=approve();s.setSettlement('coach',{country:'US',currency:'INR'});
+ const offer=s.publishOffer('coach',{...plan,amount:10000});const rel=accepted(tid);
+ const x=s.checkout('client',{relationship:rel,offer:offer.id,offerVersion:1,terms:TERMS_VERSION});
+ assert.equal(x.invoice.fee,1500);assert.equal(x.invoice.processingFee,200);assert.equal(x.invoice.fxFee,100);
+ assert.equal(x.invoice.trainerCountry,'US');assert.equal(x.invoice.trainerCurrency,'INR');
+ send(event(x.invoice));const usd=s.earnings('coach').find(e=>e.currency==='USD');
+ assert.equal(usd.available,8200);assert.equal(usd.entries[0].processingFee,200);assert.equal(usd.entries[0].fxFee,100);
+ assert.equal(usd.entries[0].trainerCountry,'US');assert.equal(usd.entries[0].trainerCurrency,'INR');
+ assert.throws(()=>s.simulatePayout('operator',{trainer:tid,currency:'USD',amount:8200,reference:'too-much'}),/balance/);
+ const paid=s.simulatePayout('operator',{trainer:tid,currency:'USD',amount:8150,reference:'with-fee'});
+ assert.equal(paid.available,0);assert.equal(s.earnings('coach').find(e=>e.currency==='USD').entries.at(-1).payoutFee,50);
+ assert.throws(()=>s.setSettlement('client',{country:'US',currency:'USD'}),/Forbidden/);
+});
 test('persist immutable invoice, event replay, ledger and workspace across reopen',t=>{const dir=mkdtempSync(join(tmpdir(),'arogym-commerce-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));const a=setup(t,{filename:join(dir,'db.sqlite')});const x=a.checkout(),e=a.event(x.invoice);a.send(e);a.s.publish('coach',x.rel,{kind:'workout',expectedVersion:0,items:['Sample']});a.reopen();assert.equal(a.send(e).duplicate,true);assert.equal(a.s.workspace('client',x.rel).plans[0].items[0],'Sample');assert.equal(a.s.earnings('coach')[0].gross,11900);});
