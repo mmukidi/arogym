@@ -2,7 +2,7 @@
 
 Drafts only. Do not email, DM, or post these from this folder. Status for every draft: **HOLD until Tally taster link exists.**
 
-Replace before sending: `[TASTER LINK]`, `[CONSULT_LINK]`, and `[IG HANDLE]` (`@arogym` is taken). Live site: https://arogym.pages.dev
+Replace before sending: `[TASTER LINK]`, `[CONSULT_LINK]`, `[IG HANDLE]` (`@arogym` is taken), `[Coordinator Name]`, `[Org Email]`, and `[Internal Coach Channel]`. Live site: https://arogym.pages.dev
 
 Main asks: share or co-host the free Saturday, December 19, 10 AM ET Zoom taster, and point people to the $49 early-bird challenge (through December 24; then $79). Soft second option only: `or book a free 15-min consult with Anish: [CONSULT_LINK]`.
 
@@ -13,11 +13,11 @@ Coach framing (specialties, not certifications): Anish Jakkula, 11 years of coac
 ## 1. TANA Health Services
 
 - **Channel:** Email
-- **Recipient role:** Madhuri Yeluri, Health Services Coordinator (`healthservices@tana.org`)
+- **Recipient role:** `[Coordinator Name]`, Health Services Coordinator (`[Org Email]`)
 - **Subject:** AROGYM free Dec 19 taster for TANA members — newsletter share?
 - **Body:**
 
-Namaskaram Ms. Yeluri,
+Namaskaram `[Coordinator Name]`,
 
 I'm writing TANA Health Services as the natural home for a community wellness note.
 
@@ -36,7 +36,7 @@ Happy to send a short blurb. Thank you.
 ## 2. American Telugu Association (ATA)
 
 - **Channel:** Email
-- **Recipient role:** ATA general inbox (`info@ataworld.org`)
+- **Recipient role:** ATA general inbox (`[Org Email]`)
 - **Subject:** Following ATA’s 2023 fitness programs — a free Dec 19 taster to share?
 - **Body:**
 
@@ -59,7 +59,7 @@ Happy to send a short blurb. Thank you.
 ## 3. Bay Area Telugu Association (BATA)
 
 - **Channel:** Email
-- **Recipient role:** BATA general inbox (`info@bata.org`)
+- **Recipient role:** BATA general inbox (`[Org Email]`)
 - **Subject:** Free Dec 19 Zoom taster for Bay Area Telugu families — BATA share?
 - **Body:**
 
@@ -82,7 +82,7 @@ Happy to send a short blurb. Thank you.
 ## 4. Telugu Association of Greater Boston (TAGB)
 
 - **Channel:** Email
-- **Recipient role:** TAGB general inbox (`info@tagb.org`); optional cc: `cultural@tagb.org`
+- **Recipient role:** TAGB general inbox (`[Org Email]`); optional cc: `[Org Email]`
 - **Subject:** Day after Sakhi 2026: a free Dec 19 taster for TAGB members
 - **Body:**
 
@@ -105,7 +105,7 @@ Happy to send a blurb. Thank you.
 ## 5. Telugu Association of North Texas (TANTEX)
 
 - **Channel:** Email
-- **Recipient role:** TANTEX President (`president@tantex.org`)
+- **Recipient role:** TANTEX President (`[Org Email]`)
 - **Subject:** Free Dec 19 taster for DFW Telugu families — TANTEX newsletter share?
 - **Body:**
 
@@ -128,11 +128,11 @@ Happy to send a short blurb. Thank you.
 ## 6. Telugu Association of Metro Atlanta (TAMA)
 
 - **Channel:** Email
-- **Recipient role:** TAMA President Suneetha Potnuru, via `info@tama.org`
+- **Recipient role:** TAMA President `[Coordinator Name]`, via `[Org Email]`
 - **Subject:** Alongside TAMA’s health clinics — a free Dec 19 fitness taster to share
 - **Body:**
 
-Namaskaram President Potnuru,
+Namaskaram `[Coordinator Name]`,
 
 I'm reaching out because TAMA already includes health clinics and wellness programming, and this may be a simple add-on announcement for members.
 
@@ -151,7 +151,7 @@ Happy to send a short blurb. Thank you.
 ## 7. Houston Telugu Cultural Association (TCA)
 
 - **Channel:** Email
-- **Recipient role:** TCA Executive inbox (`exec@tcahouston.org`); optional cc: `president@tcahouston.org`
+- **Recipient role:** TCA Executive inbox (`[Org Email]`); optional cc: `[Org Email]`
 - **Subject:** Community program note for Greater Houston Telugu families — Dec 19 taster
 - **Body:**
 
@@ -174,7 +174,7 @@ Happy to send a short blurb. Thank you.
 ## 8. New Jersey Telugu Association (JerseyTelugu)
 
 - **Channel:** Email
-- **Recipient role:** JerseyTelugu general inboxes (`info@jerseytelugu.com`; optional cc: `contact@jerseytelugu.com`)
+- **Recipient role:** JerseyTelugu general inboxes (`[Org Email]`; optional cc: `[Org Email]`)
 - **Subject:** Free Dec 19 Zoom taster for NJ Telugu members — share with the community?
 - **Body:**
 
@@ -196,8 +196,8 @@ Happy to send a short blurb. Thank you.
 
 ## 9. Telugu Moms Network (Facebook group)
 
-- **Channel:** Facebook group post, after an admin DM (no public email in the outreach list). Optional: Instagram DM to @telugumomsnetwork.
-- **Recipient role:** Group admins / founder Pradeepthi Vissamsetti
+- **Channel:** Facebook group post, after an admin DM (no public email in the private outreach list). Optional: Instagram DM to the group account.
+- **Recipient role:** Group admins / founder `[Coordinator Name]`
 - **Subject:** n/a (not email)
 - **Body:**
 
@@ -219,7 +219,7 @@ We will follow your group rules and not spam. Thank you.
 
 ## 10. Anish Jakkula (internal cross-promo)
 
-- **Channel:** Instagram DM to @anish_jakkula (https://www.instagram.com/anish_jakkula), or a shared internal note. Not a cold community email.
+- **Channel:** `[Internal Coach Channel]`, or a shared internal note. Not a cold community email.
 - **Recipient role:** AROGYM coach / cross-promo partner
 - **Subject:** n/a (IG DM / internal note)
 - **Body:**

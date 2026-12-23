@@ -41,7 +41,7 @@ The blueprint above stays in `docs/`. Alongside it, this repo holds the marketin
 | [site/](site/) | AROGYM v9 static site: HTML, CSS, JS, Cloudflare `_headers`, images, and webfonts, deployed to [https://arogym.pages.dev](https://arogym.pages.dev). |
 | [research/](research/) | Working research. `research/site/` has deploy notes, architecture, landing-page copy, name checks, the v4 brief, and the site state/log. Also food-strategy and messaging research, plus `research/scout/` competitor and US Telugu niche research. |
 | [content/](content/) | Brand voice (`brand-voice.md`) and launch batch 1 hooks and Reel scripts (`launch-batch-1.md`). |
-| [growth/](growth/) | Outreach drafts only: community/creator list (`outreach-list.csv`), an empty funnel tracker, launch posts, and top-10 message drafts. |
+| [growth/](growth/) | Outreach drafts only: an empty funnel tracker, launch posts, and top-10 message drafts. The community/creator contact list was moved out of the public repo to keep contact lists private. |
 | [coach/](coach/) | Public profile notes for founding coach Anish Jakkula (`anish-profile.md`). |
 
 ## Key boundaries
